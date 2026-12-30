@@ -192,10 +192,13 @@ def check_job_relevance(career_profile, jobs):
     answer = generate_gemini_response(prompt).strip()
     data = json.loads(answer)
 
-# Normalize Gemini response
+
+   # Normalize Gemini response
     if isinstance(data, list):
             if len(data) == 1 and isinstance(data[0], dict):
                 data = data[0]
+            elif all(isinstance(item, bool) for item in data):
+                data = {"results": data}
             else:
                 raise ValueError("Gemini returned an unexpected list format")
 
