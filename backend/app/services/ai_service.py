@@ -145,31 +145,66 @@ def check_job_relevance(career_profile, jobs):
         Rules:
 
         1. The candidate's primary career domain is the most important factor when evaluating a job.
+     
         2. Consider jobs from the primary career domain relevant when their actual role is technical 
         and related to the candidate's background.
-        3. Closely related technical domains such as backend development, API development, software 
-        engineering, AI and GenAI development may also be relevant.
+       
+       3. Include closely related technical domains such as
+        backend development, API development, software
+        engineering, AI and GenAI development, cloud
+        engineering, DevOps, platform engineering, and
+        infrastructure engineering.
+
+        These domains are considered career-relevant even
+        when they are not the candidate's primary career domain.
+        
         4. Evaluate the available job title and required skills.
         Use the job title as the primary indicator of the role.
         Do not assume responsibilities that are not provided.
+       
         5. A different programming language, framework or database does not make a job irrelevant if 
         its actual technical role belongs to the candidate's career domain or a closely related domain.
+       
         6. Common skills such as Python, SQL, Git, REST APIs or Postman alone are not sufficient to
         establish relevance.
+        
         7. Reject jobs when the job title clearly identifies an unrelated
         professional role, including Digital Marketing, Marketing
         Executive, Sales Executive, Business Development Executive,
         Data Entry Operator, or Technical Writer.
-
         Technical keywords in the skills list must never override
         an unrelated job title.
-        8. Do not reject a job solely because of seniority, experience requirements or job level.
+
+        8. Identify the actual professional domain and primary
+        purpose of the job, not just its technical skills.
+
+        If a job primarily belongs to a non-IT domain, such as
+        agriculture, soil and water engineering, climate science,
+        maritime studies, geoinformatics, or general surveys,
+        return false when programming or machine learning is
+        only used as a supporting tool.
+
+        Technical keywords such as Python, SQL, AI, or machine
+        learning must not make an otherwise unrelated job relevant.
+
+        However, include research positions when their primary
+        focus is software development, computer science, AI,
+        machine learning, NLP, computer vision, or other
+        related computing technologies.
+
+        Evaluate what the job is fundamentally about, rather
+        than simply matching keywords.
+      
+        9. Do not reject a job solely because of seniority, experience requirements or job level.
         Evaluate career-domain relevance independently of candidate eligibility.
-        9. Leadership and management positions should be evaluated based on their actual responsibilities.
+      
+        10. Leadership and management positions should be evaluated based on their actual responsibilities.
         A technical title or technical skill tags alone do not establish relevance.
-        10. If the available job information is insufficient to establish a meaningful connection to 
+     
+        11. If the available job information is insufficient to establish a meaningful connection to 
         the candidate's technical career domain, return false.
-        11. Return exactly one boolean for each job, preserving the original job order.
+      
+        12. Return exactly one boolean for each job, preserving the original job order.
 
     Job details:
     {json.dumps(jobs)}

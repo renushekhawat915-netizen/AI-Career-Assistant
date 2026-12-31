@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.services.job_service import search_jobs
+from app.services.job_service import search_jobs_by_query
 
 router = APIRouter(
     prefix="/jobs",
@@ -9,8 +9,7 @@ router = APIRouter(
 @router.get("/search")
 def search_job(
     query: str,
-    skills: list[str],
     city: str | None = None
 ):
-    result = search_jobs(skills, city)
+    result = search_jobs_by_query(query, city)
     return result

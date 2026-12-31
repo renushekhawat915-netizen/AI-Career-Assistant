@@ -25,7 +25,12 @@ def fetch_jobs(keyword, city=None):
         response.raise_for_status()
 
         data = response.json()
-        return data.get("results", [])
+        jobs = data.get("results", [])
+
+        if jobs:
+            print(jobs[0])
+
+        return jobs
 
     except requests.exceptions.Timeout as e:
         raise RuntimeError("Job search API request timed out") from e
@@ -33,6 +38,16 @@ def fetch_jobs(keyword, city=None):
     except requests.exceptions.RequestException as e:
         raise RuntimeError("Job search API request failed") from e
 
+def search_jobs_by_query(query, city=None):
+    if not query or not query.strip():
+        return {"results": [], "totalMatched": 0}
+
+    jobs = fetch_jobs(query.strip(), city)
+
+    return {
+        "results": jobs,
+        "totalMatched": len(jobs)
+    }
 
 
 def search_jobs(skills, city=None , career_profile=None):
