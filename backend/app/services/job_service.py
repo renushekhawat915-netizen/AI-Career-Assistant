@@ -27,8 +27,6 @@ def fetch_jobs(keyword, city=None):
         data = response.json()
         jobs = data.get("results", [])
 
-        if jobs:
-            print(jobs[0])
 
         return jobs
 
